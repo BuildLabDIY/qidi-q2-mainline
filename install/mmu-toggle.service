@@ -1,0 +1,31 @@
+[Unit]
+# Тумблер бокса для Mainsail (Machine -> Service Control -> mmu-toggle).
+#   START -> бокс подключается в printer.cfg, Klipper перезапускается
+#   STOP  -> бокс отключается, принтер работает как обычный
+#
+# Это НЕ демон: RemainAfterExit=yes оставляет юнит в состоянии active после
+# отработки ExecStart, поэтому Mainsail показывает его как индикатор
+# "бокс включён / выключен".
+Description=MMU toggle (enable/disable MMU in printer.cfg)
+After=moonraker.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+User=@Q2_USER@
+ExecStart="@Q2_KIT@/box_toggle.sh" on
+# * 2026-08-20: при ВЫКЛЮЧЕНИИ ХОСТА ExecStop НЕ выполняется.
+# Было: systemd останавливал юнит -> box_toggle.sh off -> FIRMWARE_RESTART ->
+#   1) все MCU ПРОСЫПАЛИСЬ и применяли value:1 (свет включался обратно);
+#   2) скрипт ждал подъёма Klipper (24 x 5 c), а тот уже не поднимется —
+#      систему выключают. Юнит висел в stopping до TimeoutStopSec.
+#      В журнале: 05:51:15 Starting ... -> 13:05:39 Finished (7 часов в activating).
+# Юзер: 'команда ушла, а ответа нет, и хост ждет запасное время'.
+# Теперь бокс переключается ТОЛЬКО по кнопке Stop в Mainsail; при выключении
+# системы не трогаем ничего — Klipper сам погасит выходы через свой ExecStop.
+ExecStop=/bin/sh -c 'systemctl is-system-running | grep -qE "stopping" || \"@Q2_KIT@/box_toggle.sh\" off'
+TimeoutStartSec=120
+TimeoutStopSec=30
+
+[Install]
+WantedBy=multi-user.target
