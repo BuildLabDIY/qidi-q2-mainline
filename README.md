@@ -12,31 +12,31 @@ These PRs went upstream along the way:
 
 | PR | What it does | Status |
 |---|---|---|
-| #7384 | CS1237: fix for the 27th clock pulse when reading the toolhead load cell ADC | ✅ merged 30.09 |
-| #7394 | CS1237: the first sample after a start is discarded (it was unreliable) | ✅ merged 21.10 |
-| #7390 | USB support for the MAIN board on GD32F425 (not STM32) | ⏳ open, waiting for review; shipped here as `offline/q2_usb_only.patch` |
-| #7391 | load cell "on demand": read only while probing, plus `TRACK_FORCE` | ⏳ open, waiting for #7417 to be merged |
+| [#7384](https://github.com/Klipper3d/klipper/pull/7384) | CS1237: fix for the 27th clock pulse when reading the toolhead load cell ADC | ✅ merged 30.09 |
+| [#7394](https://github.com/Klipper3d/klipper/pull/7394) | CS1237: the first sample after a start is discarded (it was unreliable) | ✅ merged 21.10 |
+| [#7390](https://github.com/Klipper3d/klipper/pull/7390) | USB support for the MAIN board on GD32F425 (not STM32) | ⏳ open, waiting for review; shipped here as `offline/q2_usb_only.patch` |
+| [#7391](https://github.com/Klipper3d/klipper/pull/7391) | load cell "on demand": read only while probing, plus `TRACK_FORCE` | ⏳ open, waiting for [#7417](https://github.com/Klipper3d/klipper/pull/7417) to be merged |
 
-Related PR by another author: #7417 (per-session load cell data collector). We tested it on the Q2, and a crash on an empty data batch was fixed after our report.
+Related PR by another author: [#7417](https://github.com/Klipper3d/klipper/pull/7417) (per-session load cell data collector). We tested it on the Q2, and a crash on an empty data batch was fixed after our report.
 
 **Happy Hare** (moggieuk/Happy-Hare)
 
 | PR | What it does | Status |
 |---|---|---|
-| #1119 | type-B: gate operations without a gate sensor (first PR for the QIDI box) | closed automatically 30.08 when v4 was released |
-| #1198 | drying temperature: a general v4 bug, the temperature never rose above the minimum | ✅ merged |
-| #1199 | `qidi_box` profile: software I2C on PA8/PC9 instead of a bus that does not exist | ✅ merged |
-| #1200 | `qidi_box` profile: default heater name `<unit>_heater` | ✅ merged |
-| #1201 | `cut_tip`: the move away from the cutter uses the same condition as the move in | ✅ merged |
-| #1202 | `qidi_box` profile: preload to the hub sensor instead of a blind move, `homing_max` 1500 | ✅ merged |
-| #1228 | `cut_tip`: removed the move away after the cut | ❌ closed by the author 22.09 |
-| #1229 | spool rotation: profile attribute `gear_rotates_spool` instead of comparing vendors | ✅ merged 20.09 |
-| #1230 | `qidi_box` profile: built-in NFC readers (2 × FM1780 on SPI2) | ✅ merged 20.09 |
-| #1317 | atomic replacement of processed G-code (no truncated files left behind) | ✅ merged 03.10 |
-| #1327 | drying while printing: `heater_rotate_in_print`, limit based on the drying data of loaded gates | ✅ merged 22.10 |
-| #1468 | `heater_pause_temp`: dryer temperature while paused (unchanged by default) | ✅ merged 27.10 |
-| #1511 | `endless_spool_auto_groups`: EndlessSpool groups built from the gate map (material + color) | ✅ merged 09.11 |
-| #1627 | box encoder on PC3 (`PIN_ENCODER`) for a hub with a buffer | ✅ merged 01.12 |
+| [#1119](https://github.com/moggieuk/Happy-Hare/pull/1119) | type-B: gate operations without a gate sensor (first PR for the QIDI box) | closed automatically 30.08 when v4 was released |
+| [#1198](https://github.com/moggieuk/Happy-Hare/pull/1198) | drying temperature: a general v4 bug, the temperature never rose above the minimum | ✅ merged |
+| [#1199](https://github.com/moggieuk/Happy-Hare/pull/1199) | `qidi_box` profile: software I2C on PA8/PC9 instead of a bus that does not exist | ✅ merged |
+| [#1200](https://github.com/moggieuk/Happy-Hare/pull/1200) | `qidi_box` profile: default heater name `<unit>_heater` | ✅ merged |
+| [#1201](https://github.com/moggieuk/Happy-Hare/pull/1201) | `cut_tip`: the move away from the cutter uses the same condition as the move in | ✅ merged |
+| [#1202](https://github.com/moggieuk/Happy-Hare/pull/1202) | `qidi_box` profile: preload to the hub sensor instead of a blind move, `homing_max` 1500 | ✅ merged |
+| [#1228](https://github.com/moggieuk/Happy-Hare/pull/1228) | `cut_tip`: removed the move away after the cut | ❌ closed by the author 22.09 |
+| [#1229](https://github.com/moggieuk/Happy-Hare/pull/1229) | spool rotation: profile attribute `gear_rotates_spool` instead of comparing vendors | ✅ merged 20.09 |
+| [#1230](https://github.com/moggieuk/Happy-Hare/pull/1230) | `qidi_box` profile: built-in NFC readers (2 × FM1780 on SPI2) | ✅ merged 20.09 |
+| [#1317](https://github.com/moggieuk/Happy-Hare/pull/1317) | atomic replacement of processed G-code (no truncated files left behind) | ✅ merged 03.10 |
+| [#1327](https://github.com/moggieuk/Happy-Hare/pull/1327) | drying while printing: `heater_rotate_in_print`, limit based on the drying data of loaded gates | ✅ merged 22.10 |
+| [#1468](https://github.com/moggieuk/Happy-Hare/pull/1468) | `heater_pause_temp`: dryer temperature while paused (unchanged by default) | ✅ merged 27.10 |
+| [#1511](https://github.com/moggieuk/Happy-Hare/pull/1511) | `endless_spool_auto_groups`: EndlessSpool groups built from the gate map (material + color) | ✅ merged 09.11 |
+| [#1627](https://github.com/moggieuk/Happy-Hare/pull/1627) | box encoder on PC3 (`PIN_ENCODER`) for a hub with a buffer | ✅ merged 01.12 |
 
 Statuses as of early December 2026.
 
